@@ -22,12 +22,23 @@
   }
 
   /* ---------- rendered art ---------- */
-  const art = {};
+  const art = {}, loading = [];
   for (const name of ["planet", "moon", "ground"]) {
     const im = new Image();
     im.src = `assets/${name}.webp?v=1`;
-    im.decode().then(() => { art[name] = im; paint(); }).catch(() => {});
+    loading.push(im.decode().then(() => { art[name] = im; }));
   }
+  for (const file of ["nebula.webp", "skin.png", "cape-jungle-city.webp"]) {
+    const im = new Image();
+    im.src = `assets/${file}`;
+    loading.push(im.decode());
+  }
+  // nothing shows until every piece is here, then the whole scene fades in at once
+  Promise.race([Promise.allSettled(loading), new Promise((go) => setTimeout(go, 6000))]).then(() => {
+    paint(); place();
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("is-in")));
+    Promise.allSettled(loading).then(() => paint());
+  });
   function stamp(c, im, cx, cy, w) {
     if (!im) return;
     const h = (w * im.naturalHeight) / im.naturalWidth;
