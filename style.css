@@ -1,6 +1,6 @@
 /* Jooonah, December 2026.
-   A misty forest built from blocks. Every green is sampled from his avatar, the
-   gold of the fireflies is his crown. He wears black, so the light is behind him. */
+   Space in his own colours: the greens of his avatar, the gold of his crown.
+   He wears black, so the planet behind him is what makes him stand out. */
 
 :root {
   --ground: #0E1D16;
@@ -57,9 +57,10 @@ h2 { font-weight: 600; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.05
   --gx: 76%; --floor: 11rem;
   position: relative; height: 100svh; min-height: 36rem; overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end;
-  background: radial-gradient(ellipse 62% 88% at var(--gx) 46%, #DCE9AE 0%, #A9C98A 26%, #5F9068 55%, #2F5F4A 82%, #234B3B 100%);
+  background: radial-gradient(ellipse 60% 75% at 22% 30%, rgba(38, 98, 70, 0.55), rgba(38, 98, 70, 0) 72%), radial-gradient(ellipse 45% 60% at 55% 5%, rgba(76, 145, 89, 0.22), rgba(76, 145, 89, 0) 70%), #06100B;
 }
-.wood canvas { position: absolute; left: -40px; top: 0; will-change: transform; }
+.sky canvas { position: absolute; left: -40px; top: 0; will-change: transform; }
+.sky .stars { left: 0; width: 100%; height: 100%; }
 .hero__stage {
   --h: calc(100svh - var(--floor) - 3.5rem);
   position: absolute; left: var(--gx); bottom: calc(var(--floor) - var(--h) * 0.019); translate: -50% 0;
@@ -68,9 +69,8 @@ h2 { font-weight: 600; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.05
 .hero__stage:active { cursor: grabbing; }
 .hero__stage canvas { width: 100%; height: 100%; }
 .fallback { width: 100%; height: 100%; }
-.flies { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__name {
-  position: relative; align-self: flex-start; pointer-events: none; padding-left: var(--pad); margin-left: -0.03em;
+  position: relative; z-index: 1; align-self: flex-start; pointer-events: none; padding-left: var(--pad); margin-left: -0.03em;
   font-weight: 700; font-size: min(16.4vw, 44svh); letter-spacing: -0.045em; white-space: nowrap;
   line-height: 0.72; clip-path: inset(-10% -5% -0.03em);
 }
@@ -79,7 +79,7 @@ h2 { font-weight: 600; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.05
 .hero__name span { display: block; animation: grow 1.4s 0.1s var(--out) both; }
 @keyframes grow { from { transform: translateY(105%); } }
 .floor { position: relative; background: var(--ground); padding: 1.5rem var(--pad) 1.9rem; }
-.grass { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; pointer-events: none; }
+.rocks { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; pointer-events: none; }
 .hero__tag { font-size: 1.375rem; line-height: 1.3; color: var(--bright); }
 .rail { display: flex; flex-wrap: wrap; gap: 1rem clamp(2rem, 4.6vw, 5rem); margin-top: 1.5rem; }
 .rail a { display: grid; grid-template-columns: auto auto; column-gap: 0.9rem; align-items: center; justify-content: start; transition: opacity 0.25s; }
@@ -109,9 +109,9 @@ h2 { font-weight: 600; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.05
 .vid__n { margin-top: 0.3rem; color: var(--mute); }
 
 /* ---------- discord: the page turns green ---------- */
-.green { position: relative; margin-top: clamp(14rem, 24vw, 22rem); background: var(--leaf); color: var(--ground); }
+.green { position: relative; margin-top: clamp(12rem, 18vw, 18rem); background: var(--leaf); color: var(--ground); }
 .ridge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; pointer-events: none; }
-.green__in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem 2rem; padding-top: clamp(3rem, 5vw, 5rem); padding-bottom: clamp(12rem, 22vw, 19rem); }
+.green__in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem 2rem; padding-top: clamp(3rem, 5vw, 5rem); padding-bottom: clamp(9rem, 15vw, 14rem); }
 .green img { width: 6rem; height: 6rem; border-radius: 1.5rem; }
 .green h2 { font-size: clamp(2rem, 4.4vw, 4.25rem); }
 .green p { margin-top: 0.6rem; font-size: 1.25rem; }
@@ -132,7 +132,7 @@ h2 { font-weight: 600; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.05
 }
 @media (max-width: 60rem) and (orientation: portrait) {
   /* he stands in the middle, his name under his feet */
-  .hero { --gx: 50%; background: radial-gradient(ellipse 110% 62% at 50% 40%, #DCE9AE 0%, #A9C98A 26%, #5F9068 55%, #2F5F4A 82%, #234B3B 100%); }
+  .hero { --gx: 50%; }
   .hero__stage { --h: min(calc(100svh - var(--floor) - 4rem), 118vw); }
   .hero__name { position: absolute; bottom: calc(var(--floor) - 1.6rem - 0.72em); padding-left: 0; left: 50%; translate: -50% 0; font-size: 24.5vw; z-index: 1; }
   .floor { padding-top: calc(24.5vw * 0.715 + 2.9rem); }

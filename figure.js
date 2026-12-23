@@ -1,14 +1,14 @@
 /* Jooonah: his Minecraft character in real 3D, no library (engine from blissolic.xyz).
 
    Built from the actual skin (assets/skin.png; IGN jooonah, classic 4px arms) and
-   his Lunar Client cape, Supernova Green (assets/cape.webp: 18 frames, 176 x 136
-   each, stacked). Every texel becomes a flat-coloured quad, and the
+   his Lunar Client cape, Jungle City (Day) (assets/cape-jungle-city.webp: 12
+   frames, 176 x 136 each, stacked). Every texel becomes a flat-coloured quad, and the
    skin's outer layer is extruded into small blocks, which is what gives the hair
    its depth. One shadow-casting key light, one rim light so the black hair
    separates from the black page.
 
-   Skin changed? Replace skin.png, nothing else. The cape rests on its first frame,
-   the green galaxy, and goes supernova every few seconds.
+   Skin changed? Replace skin.png, nothing else. The cape loops at its
+   in-game speed; REST adds a pause on the first frame between loops.
 
    const f = new Figure(canvas, { centerY, span, pitch })
    f.yaw = radians    eased towards; 0 faces the viewer
@@ -45,7 +45,7 @@
   };
 
   /* ---------- geometry ---------- */
-  const FRAMES = 18, STEP = 0.15, REST = 4.5; // cape: frame count, seconds per frame, pause between
+  const FRAMES = 12, STEP = 0.2, REST = 0; // cape: frame count, seconds per frame, pause between
   const BODY = 0, HEAD = 1, ARM_R = 2, ARM_L = 3, LEG_R = 4, LEG_L = 5, CAPE = 6;
 
   // part, centre, size, base uv, outer-layer uv, outer-layer thickness
@@ -154,7 +154,7 @@
     vec3 col = a * (.42 + .30 * sky + 1.05 * d + .8 * r);
     col += vec3(.011,.0115,.013) * r + vec3(.0025) * d;          // dark hair still catches light
     col += vec3(.006) * pow(max(dot(n, normalize(key + v)), 0.), 24.) * lit;
-    if (cape) col = mix(col, a, .55);                              // the galaxy keeps its own light
+    if (cape) col = mix(col, a, .55);                              // keeps the art as bright as in the shop
     o = vec4(pow(min(col, 1.), vec3(1./2.2)), 1.);
   }`;
   const DVS = `#version 300 es
@@ -183,7 +183,7 @@
       im.src = src;
     });
     const cloth = new Image();
-    cloth.src = "assets/cape.webp";
+    cloth.src = "assets/cape-jungle-city.webp";
     return (texels ||= Promise.all([read("assets/skin.png"), cloth.decode().then(() => cloth)]));
   }
 
